@@ -167,3 +167,173 @@
     @apply font-sans;
   }
 }
+
+body {
+  min-height: 100vh;
+  background: #0b0f13;
+}
+
+.haq-dashboard-shell {
+  display: block;
+  width: min(100% - 48px, 1240px);
+  min-height: 100vh;
+  margin: 0 auto;
+  color: #e7edf2;
+  font-family: Arial, Helvetica, sans-serif;
+  padding-bottom: 56px;
+}
+
+.haq-topbar {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  border-bottom: 1px solid #202a31;
+}
+
+.haq-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #eef4f6;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.haq-brand-lockup img {
+  display: block;
+  border-radius: 9px;
+}
+
+.haq-brand-slash { color: #25c5b0; }
+
+.haq-topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #87959d;
+  font-size: 12px;
+}
+
+.haq-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #39c5a5;
+  box-shadow: 0 0 0 3px #39c5a51c;
+}
+
+.haq-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.haq-topbar-actions button,
+.haq-library-tools button {
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #aab6bd;
+  background: transparent;
+  padding: 8px 11px;
+  font: 500 12px inherit;
+  cursor: pointer;
+}
+
+.haq-topbar-actions button:hover,
+.haq-library-tools button:hover { background: #151d22; color: #eef4f6; }
+.haq-topbar-actions .haq-icon-button { border-color: #29343a; width: 32px; height: 32px; padding: 0; font-weight: 700; }
+
+.haq-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 42px 0 28px;
+  border-bottom: 1px solid #202a31;
+  margin-bottom: 25px;
+}
+
+.haq-eyebrow, .haq-library-label {
+  color: #819097;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.haq-page-heading h1 {
+  margin: 7px 0 5px;
+  color: #eff4f5;
+  font-size: clamp(25px, 4vw, 32px);
+  font-weight: 650;
+  letter-spacing: -.045em;
+}
+
+.haq-page-heading p { margin: 0; color: #8b989f; font-size: 13px; }
+.haq-page-heading p span { padding: 0 5px; color: #45545b; }
+
+.haq-primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #25c5b0;
+  border-radius: 7px;
+  background: #25c5b0;
+  color: #071310;
+  padding: 10px 14px;
+  font: 650 12px inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+
+.haq-primary-button:hover { background: #39d3be; transform: translateY(-1px); }
+.haq-primary-button span { font-size: 17px; line-height: 12px; }
+
+.haq-library-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 27px 0 13px;
+}
+
+.haq-library-tools { display: flex; align-items: center; gap: 3px; }
+.haq-library-tools button { border-color: #202a31; }
+.haq-library-tools button:last-child { color: #c3cfce; }
+
+.haq-dashboard-shell input:focus-visible,
+.haq-dashboard-shell button:focus-visible,
+.haq-dashboard-shell [role="button"]:focus-visible {
+  outline: 2px solid #35cdb8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .haq-dashboard-shell { width: min(100% - 32px, 560px); padding-bottom: 36px; }
+  .haq-topbar { height: 58px; gap: 14px; }
+  .haq-brand-lockup { gap: 8px; font-size: 14px; }
+  .haq-brand-lockup img { width: 29px; height: 29px; }
+  .haq-topbar-meta { font-size: 10px; gap: 7px; }
+  .haq-topbar-actions { gap: 0; }
+  .haq-topbar-actions button { padding: 7px 8px; font-size: 11px; }
+  .haq-topbar-actions .haq-icon-button { width: 28px; height: 28px; }
+  .haq-page-heading { align-items: flex-start; padding: 31px 0 22px; margin-bottom: 20px; }
+  .haq-page-heading h1 { font-size: 25px; }
+  .haq-primary-button { padding: 9px 10px; font-size: 11px; }
+  .haq-library-toolbar { margin-top: 24px; align-items: flex-start; flex-direction: column; }
+  .haq-library-tools { width: 100%; }
+  .haq-library-tools button { flex: 1; padding: 8px 7px; font-size: 11px; }
+}
+
+@media (max-width: 370px) {
+  .haq-dashboard-shell { width: min(100% - 24px, 560px); }
+  .haq-topbar { gap: 8px; }
+  .haq-topbar-meta { display: none; }
+  .haq-page-heading { gap: 9px; }
+  .haq-primary-button { font-size: 10px; }
+}
