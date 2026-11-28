@@ -2804,7 +2804,19 @@ export default function App() {
         )}
         {toast && <div style={{position:"fixed",top:16,left:"50%",transform:"translateX(-50%)",background:"#0d2a1f",border:"1px solid #166534",borderRadius:10,padding:"10px 18px",color:"#4ade80",fontSize:13,zIndex:300,whiteSpace:"nowrap",boxShadow:"0 4px 20px #00000060"}}>{toast}</div>}
 
-        <div style={{maxWidth:580,margin:"0 auto"}}>
+        <div className="haq-dashboard-shell">
+          <header className="haq-topbar">
+            <div className="haq-brand-lockup" onClick={()=>setAuthMode("auth")} role="button" tabIndex={0} aria-label="Go to home page" onKeyDown={(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setAuthMode("auth");}}}>
+              <img src="/icon-192.png" alt="" width={34} height={34}/>
+              <span>haq<span className="haq-brand-slash">/</span>prep</span>
+            </div>
+            <div className="haq-topbar-meta"><span className="haq-status-dot"/> Study workspace</div>
+            <nav className="haq-topbar-actions" aria-label="Workspace navigation">
+              <button onClick={()=>setScreen("analytics")}>Analytics</button>
+              <button onClick={()=>setScreen("settings")}>Settings</button>
+              <button className="haq-icon-button" onClick={()=>setShowHelp(true)} aria-label="Help">?</button>
+            </nav>
+          </header>
           {/* Usage guidance — soft, informational only. No feature is ever blocked. */}
           {(() => {
             const totalQuestions = sets.reduce((t,[,set])=>t+(set.questions?.length||set.count||0),0);
@@ -2826,38 +2838,14 @@ export default function App() {
           {/* Auth banners */}
           {authMode==="guest" && <GuestBanner setCount={sets.length} onBackup={()=>setShowBackup(true)} onSignIn={handleSwitchToCloud}/>}
 
-          {/* Header */}
-          <div style={{background:"#161b22",borderRadius:16,padding:"18px 20px",marginBottom:12,border:"1px solid #21262d"}}>
-            <div
-              onClick={()=>setAuthMode("auth")}
-              role="button"
-              tabIndex={0}
-              aria-label="Go to home page"
-              onKeyDown={(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setAuthMode("auth"); } }}
-              style={{display:"flex",alignItems:"center",gap:12,cursor:"pointer",marginBottom:14}}
-            >
-              <div style={{width:46,height:46,borderRadius:12,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                <img src="/icon-192.png" alt="HAQ PREP logo" width={46} height={46} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
-              </div>
-              <div style={{minWidth:0}}>
-                <div style={{fontFamily:"'Courier New',monospace",fontSize:18,fontWeight:800,color:"#f1f5f9",letterSpacing:"-0.3px",whiteSpace:"nowrap"}}>haq<span style={{color:"#2dd4bf"}}>/</span>prep</div>
-                <div style={{color:"#64748b",fontSize:11,marginTop:1}}>{sets.length} set{sets.length!==1?"s":""} in library · {sets.reduce((t,[,s]) => t + (s.count || s.questions?.length || 0), 0)} questions</div>
-              </div>
+          <section className="haq-page-heading" aria-labelledby="dashboard-title">
+            <div>
+              <div className="haq-eyebrow">YOUR WORKSPACE</div>
+              <h1 id="dashboard-title">Study library</h1>
+              <p>{sets.length} set{sets.length!==1?"s":""} <span>·</span> {sets.reduce((t,[,s]) => t + (s.count || s.questions?.length || 0), 0).toLocaleString()} questions</p>
             </div>
-            <div style={{display:"flex",gap:8}}>
-              <button onClick={()=>{aboutFromOnboardingRef.current=false;setAppScreen("about");}} style={{flex:1,display:"inline-flex",alignItems:"center",justifyContent:"center",gap:7,background:"#0d1117",border:"1px solid #21262d",borderRadius:10,padding:"9px 10px",cursor:"pointer",fontFamily:"inherit"}}>
-                <div style={{width:18,height:18,borderRadius:5,display:"flex",alignItems:"center",justifyContent:"center",color:"#64748b",fontSize:13,lineHeight:1}}>‹</div>
-                <span style={{color:"#64748b",fontSize:12,fontWeight:600}}>Back</span>
-              </button>
-              <button onClick={()=>setScreen("analytics")} style={{flex:1,background:"#0d1117",border:"1px solid #21262d",borderRadius:10,padding:"9px 10px",color:"#a78bfa",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",gap:6}}>
-                <span style={{fontSize:15}}>📊</span><span>Analytics</span>
-              </button>
-              <button onClick={()=>setScreen("settings")} style={{flex:1,background:"#0d1117",border:"1px solid #21262d",borderRadius:10,padding:"9px 10px",color:"#94a3b8",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",gap:6}}>
-                <span style={{fontSize:15}}>⚙️</span><span>Settings</span>
-              </button>
-              <button onClick={()=>setShowHelp(true)} aria-label="Help" style={{width:40,flexShrink:0,background:"#0d1117",border:"1px solid #21262d",borderRadius:10,padding:"9px 0",color:"#2dd4bf",fontSize:15,fontWeight:800,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center"}}>❓</button>
-            </div>
-          </div>
+            <button className="haq-primary-button" onClick={()=>setShowJson(true)}><span aria-hidden="true">+</span> Import questions</button>
+          </section>
 
           {/* Streak + SRS bar */}
           {(analytics?.sessions||[]).length > 0 && (
@@ -2915,12 +2903,13 @@ export default function App() {
             </div>
           )}
 
-          <div style={{display:"flex",gap:8,marginBottom:8}}>
-            <button onClick={()=>setShowJson(true)} style={{flex:1,background:"linear-gradient(90deg,#0d9488,#2dd4bf)",color:"#0f172a",border:"none",borderRadius:10,padding:"11px 14px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit"}}>+ Import JSON</button>
-          </div>
-          <div style={{display:"flex",gap:8,marginBottom:16}}>
-            <button onClick={()=>setShowBackup(true)} style={{flex:1,background:"#161b22",color:"#2dd4bf",border:"1.5px solid #2dd4bf40",borderRadius:10,padding:"11px 14px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",gap:6}}>🗄️ Backup</button>
-            <button onClick={()=>setShowNewFolder(true)} style={{flex:1,background:"#161b22",color:"#fbbf24",border:"1.5px solid #fbbf2440",borderRadius:10,padding:"11px 14px",fontSize:13,fontWeight:700,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",gap:6}}>📁 New Folder</button>
+          <div className="haq-library-toolbar">
+            <div className="haq-library-label">Collections</div>
+            <div className="haq-library-tools">
+              <button onClick={()=>setShowBackup(true)} aria-label="Backup library">Backup</button>
+              <button onClick={()=>{aboutFromOnboardingRef.current=false;setAppScreen("about");}}>Help guide</button>
+              <button onClick={()=>setShowNewFolder(true)}>+ New folder</button>
+            </div>
           </div>
 
           {folderList.length > 0 && (

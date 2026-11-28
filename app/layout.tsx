@@ -11,8 +11,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'HAQ PREP — AI-Powered CBT Practice',
-  description: 'Study actively. Revise smartly. AI-powered CBT practice app.',
+  title: 'HAQ PREP — Study library',
+  description: 'Build your question library, practice with focus, and track your progress.',
   generator: 'v0.app',
   manifest: '/manifest.json',
   applicationName: 'HAQ PREP',
