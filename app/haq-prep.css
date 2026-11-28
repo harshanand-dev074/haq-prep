@@ -337,3 +337,110 @@ body {
   .haq-page-heading { gap: 9px; }
   .haq-primary-button { font-size: 10px; }
 }
+
+.haq-welcome {
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 0 clamp(22px, 6vw, 88px);
+  display: flex;
+  flex-direction: column;
+  color: #e9eff1;
+  background: #0b0f13;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+.haq-welcome-header {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #202a31;
+}
+
+.haq-welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #eef4f6;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.haq-welcome-brand img { border-radius: 8px; }
+.haq-welcome-brand > span > span { color: #25c5b0; }
+.haq-version { color: #819097; font-size: 10px; font-weight: 650; letter-spacing: .12em; }
+
+.haq-welcome-content {
+  width: min(100%, 1040px);
+  margin: auto;
+  padding: 64px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 390px);
+  align-items: center;
+  gap: clamp(48px, 9vw, 112px);
+}
+
+.haq-welcome-kicker { display: flex; align-items: center; gap: 9px; color: #8d9ba1; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.haq-welcome-kicker > span { width: 7px; height: 7px; border-radius: 50%; background: #32c5ad; }
+.haq-welcome-copy h1 { margin: 22px 0 15px; color: #eef3f4; font-size: clamp(39px, 5.3vw, 62px); font-weight: 650; letter-spacing: -.06em; line-height: 1.06; }
+.haq-welcome-copy h1 span { color: #36c9b3; }
+.haq-welcome-copy > p { max-width: 490px; margin: 0; color: #9aa7ad; font-size: 15px; line-height: 1.75; }
+.haq-feature-list { display: grid; gap: 19px; margin-top: 39px; }
+.haq-feature-list > div { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; }
+.haq-feature-list > div > span { grid-row: span 2; color: #3ac8b4; font: 600 11px var(--font-geist-mono), monospace; }
+.haq-feature-list strong { color: #e0e8e9; font-size: 13px; font-weight: 600; }
+.haq-feature-list small { margin-top: 3px; color: #849198; font-size: 12px; line-height: 1.5; }
+
+.haq-signin-card { border: 1px solid #263239; border-radius: 12px; background: #11171b; padding: 30px; box-shadow: 0 22px 70px #0003; }
+.haq-card-mark { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 24px; border: 1px solid #29443f; border-radius: 10px; background: #13201e; color: #d8e8e5; font-size: 14px; font-weight: 700; }
+.haq-card-mark span span { color: #38c6b0; }
+.haq-signin-heading { color: #edf2f3; font-size: 19px; font-weight: 650; letter-spacing: -.025em; }
+.haq-signin-description { margin: 7px 0 24px; color: #8e9ba1; font-size: 12px; line-height: 1.6; }
+.haq-auth-actions { display: grid; gap: 12px; }
+.haq-google-button, .haq-guest-button { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 7px; padding: 11px 14px; font: 600 12px var(--font-geist-sans), Arial, sans-serif; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.haq-google-button { border: 1px solid #dfe6e8; background: #e9eff1; color: #10191c; }
+.haq-google-button:hover { background: #fff; }
+.haq-google-button:disabled { opacity: .65; cursor: progress; }
+.haq-guest-button { border: 1px solid #303d43; background: transparent; color: #c1cccf; }
+.haq-guest-button:hover { background: #182126; border-color: #46565d; }
+.haq-guest-button > span, .haq-google-button > span { margin-left: auto; }
+.haq-divider { display: flex; align-items: center; gap: 12px; color: #66757b; font-size: 9px; letter-spacing: .1em; }
+.haq-divider::before, .haq-divider::after { content: ""; height: 1px; flex: 1; background: #263239; }
+.haq-privacy-note, .haq-auth-note { margin: 18px 0 0; color: #75838a; text-align: center; font-size: 10px; line-height: 1.6; }
+.haq-auth-note { color: #d7a66a; }
+.haq-auth-error { margin-top: 14px; border: 1px solid #683c3b; border-radius: 7px; background: #291919; padding: 10px 12px; color: #f0b4ae; font-size: 12px; line-height: 1.5; }
+.haq-user-card { display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid #263239; border-radius: 8px; }
+.haq-user-card img, .haq-avatar-fallback { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; object-fit: cover; }
+.haq-avatar-fallback { display: grid; place-items: center; background: #19332f; color: #62d4c0; font-weight: 700; }
+.haq-user-details { display: grid; min-width: 0; flex: 1; gap: 3px; }
+.haq-user-details strong, .haq-user-details span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.haq-user-details strong { color: #e9eff1; font-size: 12px; }
+.haq-user-details span { color: #829096; font-size: 10px; }
+.haq-secondary-button { border: 1px solid #303d43; border-radius: 6px; background: transparent; padding: 7px 9px; color: #aab7bb; font-size: 10px; cursor: pointer; }
+.haq-spinner { width: 15px; height: 15px; border: 2px solid #20302e; border-top-color: #11191b; border-radius: 50%; animation: haq-spin .8s linear infinite; }
+@keyframes haq-spin { to { transform: rotate(360deg); } }
+.haq-welcome-footer { width: min(100%, 1040px); min-height: 54px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #202a31; color: #718087; font-size: 10px; }
+.haq-welcome-footer span:first-child { color: #97a4a9; font-weight: 700; letter-spacing: .1em; }
+
+.haq-welcome button:focus-visible, .haq-welcome a:focus-visible { outline: 2px solid #35cdb8; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .haq-welcome { padding: 0 22px; }
+  .haq-welcome-header { min-height: 60px; }
+  .haq-welcome-content { width: min(100%, 500px); grid-template-columns: 1fr; gap: 34px; padding: 42px 0 36px; }
+  .haq-welcome-copy h1 { margin-top: 16px; font-size: clamp(36px, 9vw, 48px); }
+  .haq-welcome-copy > p { font-size: 13px; }
+  .haq-feature-list { grid-template-columns: 1fr; gap: 14px; margin-top: 25px; }
+  .haq-signin-card { padding: 23px; }
+  .haq-card-mark { margin-bottom: 18px; }
+  .haq-signin-description { margin-bottom: 20px; }
+  .haq-welcome-footer { min-height: 48px; font-size: 9px; }
+}
+
+@media (max-width: 370px) {
+  .haq-welcome { padding: 0 16px; }
+  .haq-version { font-size: 9px; }
+  .haq-signin-card { padding: 19px; }
+  .haq-welcome-footer span:last-child { max-width: 190px; text-align: right; }
+}

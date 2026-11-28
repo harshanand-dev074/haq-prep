@@ -524,144 +524,57 @@ function GuestBanner({ setCount, onBackup, onSignIn }) {
 // ════════════════════════════════════════════════════════════════════════════════
 function SplashScreen({ user, onGoogle, onGuest, onContinue, onSignOut, loading, error }) {
   return (
-    <div style={{fontFamily:"'Segoe UI',system-ui,sans-serif",minHeight:"100vh",background:"#0d1117",display:"flex",flexDirection:"column",padding:"32px 28px 24px",position:"relative",overflow:"hidden"}}>
-      <div style={{position:"absolute",top:-60,right:-60,width:320,height:320,background:"radial-gradient(circle, #2dd4bf20 0%, transparent 70%)",pointerEvents:"none"}}/>
-      <div style={{position:"absolute",bottom:80,left:-40,width:200,height:200,background:"radial-gradient(circle, #0d948815 0%, transparent 70%)",pointerEvents:"none"}}/>
+    <main className="haq-welcome">
+      <header className="haq-welcome-header">
+        <a className="haq-welcome-brand" href="#" aria-label="HAQ Prep home">
+          <img src="/icon-192.png" alt="" width={34} height={34}/>
+          <span>haq<span>/</span>prep</span>
+        </a>
+        <span className="haq-version">STUDY WORKSPACE</span>
+      </header>
 
-      {/* Wave ribbon — ambient background animation, does not affect layout */}
-      <div style={{position:"absolute",left:0,right:0,bottom:0,height:260,zIndex:0,pointerEvents:"none",overflow:"hidden"}}>
-        <svg className="haq-wave" viewBox="0 0 800 200" preserveAspectRatio="none" style={{position:"absolute",bottom:0,left:0,width:"200%",height:"100%",animation:"haqWaveScroll 14s linear infinite"}}>
-          <path d="M0,100 C100,60 200,140 300,100 C400,60 500,140 600,100 C700,60 800,140 900,100 C1000,60 1100,140 1200,100 C1300,60 1400,140 1500,100 C1600,60 1700,140 1800,100 L1600,200 L0,200 Z" fill="#2dd4bf" opacity="0.12"/>
-        </svg>
-        <svg className="haq-wave haq-wave-2" viewBox="0 0 800 200" preserveAspectRatio="none" style={{position:"absolute",bottom:0,left:0,width:"200%",height:"100%",opacity:0.5,animation:"haqWaveScroll 20s linear infinite reverse"}}>
-          <path d="M0,120 C120,80 220,160 340,120 C460,80 560,160 680,120 C800,80 900,160 1020,120 C1140,80 1240,160 1360,120 C1480,80 1580,160 1700,120 L1600,200 L0,200 Z" fill="#8ab4f8" opacity="0.10"/>
-        </svg>
-      </div>
-
-      {/* Top bar */}
-      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",zIndex:1}}>
-        <div style={{display:"flex",alignItems:"center",gap:12}}>
-          <div style={{width:56,height:56,borderRadius:14,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 0 20px #2dd4bf40"}}>
-            <img src="/icon-192.png" alt="HAQ PREP logo" width={56} height={56} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
-          </div>
-          <span style={{fontFamily:"'Courier New',monospace",color:"#f1f5f9",fontSize:19,fontWeight:700,letterSpacing:"-0.3px"}}>haq<span style={{color:"#2dd4bf"}}>/</span>prep</span>
-        </div>
-        <div style={{background:"#161b22",border:"1px solid #21262d",borderRadius:8,padding:"5px 12px",color:"#94a3b8",fontSize:12,fontWeight:600}}>v10.1</div>
-      </div>
-
-      {/* Hero */}
-      <div style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",zIndex:1,paddingTop:40}}>
-        {/* Merged eyebrow pill — CBT label + Gemini credit in one capsule, animated as a whole */}
-        <div className="haq-gemini-wrap" style={{width:"fit-content",marginBottom:36,borderRadius:99,padding:"1.5px"}}>
-          <div className="haq-gemini-pill" style={{display:"flex",alignItems:"center",gap:8,background:"#0d1117",borderRadius:99,padding:"7px 15px",position:"relative",overflow:"hidden"}}>
-            <div style={{width:6,height:6,borderRadius:"50%",background:"#2dd4bf",position:"relative",zIndex:1,flexShrink:0}}/>
-            <span style={{position:"relative",zIndex:1,fontSize:10,fontWeight:700,letterSpacing:"1px",color:"#2dd4bf",whiteSpace:"nowrap"}}>AI-POWERED CBT</span>
-            <div style={{position:"relative",zIndex:1,width:1,height:12,background:"#2c3542"}}/>
-            <svg className="haq-spark" width="12" height="12" viewBox="0 0 28 28" style={{position:"relative",zIndex:1}}>
-              <path d="M14 3c0.8 3.3 1.9 6.3 3.4 8.2C18.9 13 21.4 14 24 15c-2.6 1-5.1 2-6.6 3.8C15.9 20.7 14.8 23.7 14 27c-0.8-3.3-1.9-6.3-3.4-8.2C9.1 17 6.6 16 4 15c2.6-1 5.1-2 6.6-3.8C11.9 9.3 13.1 6.3 14 3z" fill="#8ab4f8"/>
-            </svg>
-            <span className="haq-gemini-text" style={{position:"relative",zIndex:1,fontSize:10,fontWeight:700,letterSpacing:"1px",whiteSpace:"nowrap"}}>GEMINI</span>
+      <section className="haq-welcome-content" aria-labelledby="welcome-title">
+        <div className="haq-welcome-copy">
+          <div className="haq-welcome-kicker"><span/> YOUR STUDY WORKSPACE</div>
+          <h1 id="welcome-title">Make every<br/><span>study session count.</span></h1>
+          <p>Build your question library, practice at your own pace, and see exactly where to focus next.</p>
+          <div className="haq-feature-list">
+            <div><span>01</span><strong>Practice with purpose</strong><small>Turn your question sets into focused CBT sessions.</small></div>
+            <div><span>02</span><strong>Keep progress in view</strong><small>Track accuracy, revision needs, and study streaks.</small></div>
+            <div><span>03</span><strong>Study your way</strong><small>Sign in to sync, or start straight away as a guest.</small></div>
           </div>
         </div>
 
-        <div style={{marginBottom:44}}>
-          <h1 style={{fontSize:52,fontWeight:800,lineHeight:1.1,margin:"0 0 4px",color:"#f1f5f9",letterSpacing:"-1.5px"}}>Study actively.</h1>
-          <h1 style={{fontSize:52,fontWeight:800,lineHeight:1.1,margin:0,color:"#2dd4bf",letterSpacing:"-1.5px"}}>Revise smartly.</h1>
-        </div>
-
-        {user ? (
-          /* Signed-in confirmation banner + Continue */
-          <div style={{marginBottom:14}}>
-            <div style={{background:"#161b22",border:"1px solid #166534",borderRadius:14,padding:"14px 16px",display:"flex",alignItems:"center",gap:12,marginBottom:12}}>
-              {user.photoURL ? (
-                <img src={user.photoURL} alt={user.displayName||"Profile"} width={44} height={44} referrerPolicy="no-referrer" style={{width:44,height:44,borderRadius:"50%",objectFit:"cover",flexShrink:0}}/>
-              ) : (
-                <div style={{width:44,height:44,borderRadius:"50%",background:"#0d2a1f",display:"flex",alignItems:"center",justifyContent:"center",color:"#4ade80",fontSize:18,fontWeight:700,flexShrink:0}}>{(user.displayName||"U").charAt(0).toUpperCase()}</div>
-              )}
-              <div style={{flex:1,minWidth:0}}>
-                <div style={{display:"flex",alignItems:"center",gap:6}}>
-                  <span style={{color:"#f1f5f9",fontSize:14,fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{user.displayName||"Signed in"}</span>
-                  <span style={{width:18,height:18,borderRadius:"50%",background:"#16a34a",display:"inline-flex",alignItems:"center",justifyContent:"center",color:"#f1f5f9",fontSize:11,fontWeight:700,flexShrink:0}}>✓</span>
-                </div>
-                <div style={{color:"#64748b",fontSize:11,marginTop:2,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{user.email||"Signed in with Google"}</div>
+        <div className="haq-signin-card">
+          <div className="haq-card-mark"><span>h<span>/</span>p</span></div>
+          <div className="haq-signin-heading">Welcome to HAQ Prep</div>
+          <p className="haq-signin-description">Sign in to continue to your study workspace.</p>
+          {user ? (
+            <div className="haq-auth-actions">
+              <div className="haq-user-card">
+                {user.photoURL ? <img src={user.photoURL} alt={user.displayName||"Profile"} width={42} height={42} referrerPolicy="no-referrer"/> : <span className="haq-avatar-fallback">{(user.displayName||"U").charAt(0).toUpperCase()}</span>}
+                <div className="haq-user-details"><strong>{user.displayName||"Signed in"}</strong><span>{user.email||"Signed in with Google"}</span></div>
+                <button className="haq-secondary-button" onClick={onSignOut}>Sign out</button>
               </div>
-              <button onClick={onSignOut} style={{background:"#0d1117",border:"1px solid #21262d",borderRadius:9,padding:"7px 12px",color:"#94a3b8",fontSize:12,fontWeight:600,cursor:"pointer",fontFamily:"inherit",flexShrink:0}}>Sign Out</button>
+              <button className="haq-google-button" onClick={onContinue}>Continue to workspace <span aria-hidden="true">→</span></button>
             </div>
-            <button onClick={onContinue} style={{width:"100%",background:"#2dd4bf",color:"#0f172a",border:"none",borderRadius:14,padding:"15px 12px",fontSize:14,fontWeight:700,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>Continue →</button>
-          </div>
-        ) : (
-          /* Option D — Google big, Guest small icon box */
-          <div style={{display:"flex",gap:10,marginBottom:14}}>
-            {/* Google — takes 2/3 width */}
-            <button onClick={onGoogle} disabled={loading} style={{flex:2,background:"#f1f5f9",color:"#0f172a",border:"none",borderRadius:14,padding:"15px 12px",fontSize:14,fontWeight:700,cursor:loading?"not-allowed":"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",justifyContent:"center",gap:10,opacity:loading?0.7:1}}>
-              {loading ? (
-                <><span style={{width:16,height:16,border:"2px solid #0f172a44",borderTopColor:"#0f172a",borderRadius:"50%",display:"inline-block",animation:"spin 0.8s linear infinite"}}/> Signing in…</>
-              ) : (
-                <>
-                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-                  Sign in with Google
-                </>
-              )}
-            </button>
+          ) : (
+            <div className="haq-auth-actions">
+              <button className="haq-google-button" onClick={onGoogle} disabled={loading}>
+                {loading ? <><span className="haq-spinner"/> Signing in…</> : <><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Continue with Google</>}
+              </button>
+              <div className="haq-divider"><span>OR</span></div>
+              <button className="haq-guest-button" onClick={onGuest}>Continue as guest <span aria-hidden="true">→</span></button>
+            </div>
+          )}
+          {error && <div className="haq-auth-error" role="alert">{error}</div>}
+          {!firebaseConfigured() && <p className="haq-auth-note">Cloud sign-in isn&apos;t configured. Guest access is available.</p>}
+          <p className="haq-privacy-note">{user ? "Your study library is ready." : "No account required to get started."}</p>
+        </div>
+      </section>
 
-            {/* Guest — compact icon box */}
-            <button onClick={onGuest} style={{flex:1,background:"#161b22",color:"#64748b",border:"1.5px solid #21262d",borderRadius:14,padding:"15px 8px",fontSize:11,fontWeight:600,cursor:"pointer",fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",gap:4}}>
-              <span style={{fontSize:20}}>👤</span>
-              <span>Guest</span>
-            </button>
-          </div>
-        )}
-
-        {error && (
-          <div style={{background:"#2d0a0a",border:"1px solid #7f1d1d",borderRadius:10,padding:"10px 14px",color:"#fca5a5",fontSize:12,marginBottom:8,lineHeight:1.6}}>⚠️ {error}</div>
-        )}
-        {!firebaseConfigured() && (
-          <div style={{background:"#161b22",border:"1px solid #21262d",borderRadius:10,padding:"9px 13px",color:"#475569",fontSize:11,lineHeight:1.6,marginBottom:4}}>
-            🔧 Firebase not set up — Google sign-in unavailable. Guest mode works fine.
-          </div>
-        )}
-        <div style={{color:"#334155",fontSize:11,textAlign:"center",marginTop:4}}>No account needed</div>
-      </div>
-
-      {/* Footer */}
-      <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,zIndex:1,paddingTop:8}}>
-        <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M10 3C7.2 3 5 5.2 5 8c0 1.4.5 2.6 1.4 3.5C5.5 12.1 5 13.1 5 14.2c0 .9.7 1.6 1.6 1.8V17h6.8v-1c.9-.2 1.6-.9 1.6-1.8 0-1.1-.5-2.1-1.4-2.7C14.5 10.6 15 9.4 15 8c0-2.8-2.2-5-5-5z" fill="#2dd4bf" opacity="0.7"/></svg>
-        <span style={{color:"#475569",fontSize:12}}>By <span style={{color:"#2dd4bf",fontWeight:600}}>Harsh Anand</span> · Built with AI</span>
-      </div>
-
-      <style>{`
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        @keyframes haqWaveScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-        .haq-gemini-wrap {
-          background: conic-gradient(from var(--haq-angle, 0deg), #2dd4bf, #8ab4f8, #a78bfa, #2dd4bf);
-          animation: haqRotateBorder 4s linear infinite;
-        }
-        @property --haq-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-        @keyframes haqRotateBorder { to { --haq-angle: 360deg; } }
-
-        .haq-gemini-pill::before {
-          content: '';
-          position: absolute; inset: -8px;
-          background: radial-gradient(circle, rgba(138,180,248,0.25), transparent 70%);
-          animation: haqBreathe 2.6s ease-in-out infinite;
-          z-index: 0;
-        }
-        @keyframes haqBreathe { 0%,100% { opacity:0.35; transform:scale(0.9); } 50% { opacity:0.85; transform:scale(1.15); } }
-
-        .haq-spark { animation: haqSparkle 2.6s ease-in-out infinite; transform-origin: center; }
-        @keyframes haqSparkle { 0%,100% { transform:scale(1) rotate(0deg); filter:brightness(1); } 50% { transform:scale(1.18) rotate(8deg); filter:brightness(1.4); } }
-
-        .haq-gemini-text {
-          background: linear-gradient(90deg, #8ab4f8, #2dd4bf, #a78bfa, #8ab4f8);
-          background-size: 300% 100%;
-          -webkit-background-clip: text; background-clip: text; color: transparent;
-          animation: haqShimmer 3.5s linear infinite;
-        }
-        @keyframes haqShimmer { 0% { background-position:0% 50%; } 100% { background-position:300% 50%; } }
-      `}</style>
-    </div>
+      <footer className="haq-welcome-footer"><span>HAQ PREP</span><span>Practice consistently. Improve deliberately.</span></footer>
+    </main>
   );
 }
 
